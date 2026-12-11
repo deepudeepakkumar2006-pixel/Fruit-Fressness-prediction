@@ -5,7 +5,7 @@ import numpy as np
 import os
 import json
 from datetime import datetime
-
+from prediction_utils import format_prediction
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -33,6 +33,17 @@ def format_prediction(predicted_class):
 app = Flask(__name__)
 
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
+
+
+# ============================================================
+# HEALTH CHECK
+# ============================================================
+
+@app.route("/health")
+def health_check():
+    return {
+        "status": "healthy"
+    }, 200
 
 
 # ============================================================
